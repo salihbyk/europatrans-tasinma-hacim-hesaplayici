@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankara &amp; Uluslararası Evden Eve Nakliyat — m³ Eşya Hacmi Hesaplayıcı | EuropaTrans</title>
+  <meta name="description" content="Oda sayısına ve eşya listesine göre m³ hacim, tahmini ağırlık (kg), araç boyutu, ekip sayısı ve dış cephe asansör ihtiyacını hesaplayın. Ücretsiz gömülebilir nakliyat hacim hesaplayıcı." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f3d75;
+      --primary-hover: #0a2b54;
+      --accent: #e67e22;
+      --accent-soft: #fff7ed;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --radius: 12px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    body.embed-mode {
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    body.embed-mode .container {
+      max-width: 100%;
+      padding: 12px;
+    }
+
+    body.embed-mode .hero,
+    body.embed-mode .embed-section,
+    body.embed-mode .info-links-card,
+    body.embed-mode .site-footer {
+      display: none !important;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f3d75 0%, #1d5fa3 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 15px;
+      max-width: 760px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    body.embed-mode .card {
+      box-shadow: none;
+      margin-bottom: 10px;
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      color: var(--text);
+    }
+
+    .furniture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .furniture-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    .furniture-meta {
+      min-width: 0;
+    }
+
+    .furniture-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .furniture-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      padding: 18px;
+    }
+
+    .result-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .result-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .elevator-alert {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .elevator-ok {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .embed-attribution {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .embed-attribution a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .embed-code-box {
+      width: 100%;
+      min-height: 92px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      resize: vertical;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .link-tile {
+      display: block;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+
+    .link-tile:hover {
+      border-color: var(--primary);
+    }
+
+    .link-tile strong {
+      display: block;
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .link-tile span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .site-footer a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .copy-status {
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">Ücretsiz Açık Taşınma Aracı · Ankara &amp; Uluslararası Nakliyat</div>
+      <h1>m³ Eşya Hacmi, Ağırlık ve Nakliye Aracı Hesaplayıcı</h1>
+      <p>
+        Taşınacak oda sayısına veya parça eşya envanterinize göre toplam eşya hacmini (m³), tahmini ağırlığı (kg),
+        önerilen nakliye aracını, ekip sayısını ve kat durumuna göre dış cephe asansörü ihtiyacını saniyeler içinde hesaplayın.
+      </p>
+    </header>
+
+    <main class="card">
+      <div class="mode-switch" role="tablist" aria-label="Hesaplama Modu">
+        <button type="button" class="mode-btn active" data-mode="room" aria-selected="true">Oda Sayısına Göre Hızlı Hesapla</button>
+        <button type="button" class="mode-btn" data-mode="inventory" aria-selected="false">Eşya Listesi (m³) Oluştur</button>
+      </div>
+
+      <div class="grid-3">
+        <label class="field">
+          <span>Taşıma Türü</span>
+          <select id="moveType">
+            <option value="ankara-ici">Ankara İçi Nakliyat</option>
+            <option value="sehirlerarasi">Şehirlerarası Nakliyat</option>
+            <option value="uluslararasi">Uluslararası Evden Eve</option>
+            <option value="ofis-parca">Ofis / Parça Eşya</option>
+            <option value="depolama">Eşya Depolama</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Alınacak Kat</span>
+          <select id="fromFloor"></select>
+        </label>
+
+        <label class="field">
+          <span>Gidilecek Kat</span>
+          <select id="toFloor"></select>
+        </label>
+      </div>
+
+      <div id="roomPanel" style="margin-top: 14px;">
+        <div class="grid-2">
+          <label class="field">
+            <span>Daire / Konut Tipi</span>
+            <select id="roomType"></select>
+          </label>
+          <label class="field">
+            <span>Özel Bilinen Hacim (Opsiyonel m³)</span>
+            <input id="customM3" type="number" min="0" max="250" step="0.5" placeholder="Örn: 32 (boşsa oda tipi kullanılır)" />
+          </label>
+        </div>
+      </div>
+
+      <div id="inventoryPanel" style="display: none; margin-top: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+          <div class="section-title" style="margin: 0;">Mobilya, Beyaz Eşya ve Koli Adetleri</div>
+          <button id="resetInventoryBtn" type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Listeyi Sıfırla</button>
+        </div>
+        <div id="furnitureGrid" class="furniture-grid"></div>
+      </div>
+
+      <section class="result-box" aria-live="polite">
+        <div class="result-kpis">
+          <div class="kpi">
+            <div class="kpi-label">Tahmini Hacim</div>
+            <div id="kpiM3" class="kpi-value">34.0 m³</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Tahmini Ağırlık</div>
+            <div id="kpiWeight" class="kpi-value">~3.740 kg</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Önerilen Araç</div>
+            <div id="kpiVehicle" class="kpi-value">Büyük Kamyon (45 m³)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Ekip &amp; Süre</div>
+            <div id="kpiCrew" class="kpi-value">4–5 kişi · 5–7 saat</div>
+          </div>
+        </div>
+
+        <div id="elevatorNotice" class="elevator-alert">
+          4. kat ve üzeri taşımalarda eşya güvenliği ve hız için dış cephe asansörlü taşıma önerilir.
+        </div>
+
+        <div class="action-row">
+          <a id="quoteLinkBtn" href="https://www.europatrans.com.tr/teklif-iste/" target="_blank" rel="noopener" class="btn btn-primary">
+            EuropaTrans'tan Ücretsiz Teklif İste
+          </a>
+          <a id="whatsappLinkBtn" href="https://wa.me/905323578550" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            WhatsApp ile Özeti Gönder
+          </a>
+        </div>
+
+        <div class="embed-attribution">
+          Hesaplayıcı: <a href="https://www.europatrans.com.tr/" target="_blank" rel="noopener">EuropaTrans Nakliyat</a>
+        </div>
+      </section>
+    </main>
+
+    <section class="card embed-section">
+      <h2 style="margin: 0 0 8px; font-size: 18px;">Bu Hesaplayıcıyı Kendi Sitenize Ücretsiz Ekleyin</h2>
+      <p style="margin: 0 0 12px; font-size: 14px; color: var(--muted);">
+        Emlak ofisleri, taşınma rehberi blogları ve site yönetimleri aşağıdaki HTML kodunu sayfalarına yapıştırarak ziyaretçilerine ücretsiz m³ hacim hesaplayıcı sunabilir.
+      </p>
+      <textarea id="embedCodeBox" class="embed-code-box" readonly></textarea>
+      <div class="action-row" style="align-items: center;">
+        <button id="copyEmbedBtn" type="button" class="btn btn-outline">Embed Kodunu Kopyala</button>
+        <span id="copyStatus" class="copy-status" hidden>Kopyalandı!</span>
+      </div>
+    </section>
+
+    <section class="card info-links-card">
+      <h2 style="margin: 0 0 12px; font-size: 18px;">EuropaTrans Resmi Hizmet ve Bilgi Sayfaları</h2>
+      <div class="links-grid">
+        <a class="link-tile" href="https://www.europatrans.com.tr/" target="_blank" rel="noopener">
+          <strong>EuropaTrans Ana Sayfa</strong>
+          <span>1995'ten bu yana K3 ve C3 belgeli Ankara, şehirlerarası ve uluslararası nakliyat.</span>
+        </a>
+        <a class="link-tile" href="https://www.europatrans.com.tr/teklif-iste/" target="_blank" rel="noopener">
+          <strong>Online Ekspertiz &amp; Teklif</strong>
+          <span>Hacim bilginize göre hızlı fiyat teklifi ve taşınma planlaması talep edin.</span>
+        </a>
+        <a class="link-tile" href="https://www.europatrans.com.tr/asansorlu-tasimacilik/" target="_blank" rel="noopener">
+          <strong>Asansörlü Taşımacılık</strong>
+          <span>Yüksek katlı binalar için modern dış cephe asansörlü eşya transferi.</span>
+        </a>
+        <a class="link-tile" href="https://www.europatrans.com.tr/ev-esya-depolama/" target="_blank" rel="noopener">
+          <strong>Güvenli Eşya Depolama</strong>
+          <span>Kahramankazan Europa Depo tesislerinde sigortalı ve iklim kontrollü depolama.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        Veri Referansı ve Hesaplama Modeli:
+        <a href="https://www.europatrans.com.tr/" target="_blank" rel="noopener">EuropaTrans Nakliyat</a> ·
+        Çağrı Merkezi: 444 6 995 · Ankara: 0312 482 00 13 ·
+        <a href="https://www.europatrans.com.tr/iletisim/" target="_blank" rel="noopener">İletişim</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const ROOM_TYPES = [
+        { id: "parca", label: "1+0 / Parça Eşya", m3: 8 },
+        { id: "1+1", label: "1+1 Daire", m3: 15 },
+        { id: "2+1", label: "2+1 Daire", m3: 24 },
+        { id: "3+1", label: "3+1 Daire", m3: 34 },
+        { id: "4+1", label: "4+1 Daire", m3: 46 },
+        { id: "5+1", label: "5+1 / Villa", m3: 60 }
+      ];
+
+      const FLOOR_OPTIONS = [
+        "Giriş / Bahçe Katı",
+        "1. Kat",
+        "2. Kat",
+        "3. Kat",
+        "4. Kat",
+        "5. Kat",
+        "6. Kat",
+        "7. Kat",
+        "8+ Kat"
+      ];
+
+      const FURNITURE_CATALOG = [
+        { id: "koltuk", name: "Koltuk Takımı (3+3+1)", category: "Salon", m3: 4.5, kg: 220 },
+        { id: "yemek-masasi", name: "Yemek Masası & Sandalyeler", category: "Salon", m3: 1.8, kg: 110 },
+        { id: "yatak-baza", name: "Çift Kişilik Yatak & Baza", category: "Yatak Odası", m3: 2.2, kg: 130 },
+        { id: "gardirop", name: "Gardırop / Büyük Dolap", category: "Yatak Odası", m3: 2.5, kg: 165 },
+        { id: "buzdolabi", name: "Buzdolabı", category: "Beyaz Eşya", m3: 1.2, kg: 85 },
+        { id: "camasir-bulasik", name: "Çamaşır / Bulaşık Makinesi", category: "Beyaz Eşya", m3: 0.6, kg: 68 },
+        { id: "tv-unite", name: "TV ve TV Ünitesi", category: "Salon", m3: 1.0, kg: 55 },
+        { id: "calisma-masasi", name: "Çalışma Masası & Koltuk", category: "Oda / Ofis", m3: 0.9, kg: 50 },
+        { id: "kitaplik", name: "Kitaplık / Konsol", category: "Mobilya", m3: 0.8, kg: 60 },
+        { id: "hali", name: "Halı / Kilim (Adet)", category: "Tekstil", m3: 0.3, kg: 18 },
+        { id: "koli", name: "Standart Taşınma Kolisi", category: "Koli", m3: 0.15, kg: 16 },
+        { id: "kucuk-esya", name: "Küçük Ev Aleti / Hurç", category: "Diğer", m3: 0.2, kg: 14 }
+      ];
+
+      const AVG_KG_PER_M3 = 110;
+      const WHATSAPP_NUMBER = "905323578550";
+
+      const state = {
+        mode: "room",
+        moveType: "ankara-ici",
+        roomType: "3+1",
+        fromFloor: "3. Kat",
+        toFloor: "4. Kat",
+        customM3: 0,
+        counts: {}
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("embed") === "1") {
+        document.body.classList.add("embed-mode");
+      }
+
+      const moveTypeEl = document.getElementById("moveType");
+      const fromFloorEl = document.getElementById("fromFloor");
+      const toFloorEl = document.getElementById("toFloor");
+      const roomTypeEl = document.getElementById("roomType");
+      const customM3El = document.getElementById("customM3");
+      const roomPanel = document.getElementById("roomPanel");
+      const inventoryPanel = document.getElementById("inventoryPanel");
+      const furnitureGrid = document.getElementById("furnitureGrid");
+      const resetInventoryBtn = document.getElementById("resetInventoryBtn");
+      const modeButtons = document.querySelectorAll(".mode-btn");
+
+      const kpiM3 = document.getElementById("kpiM3");
+      const kpiWeight = document.getElementById("kpiWeight");
+      const kpiVehicle = document.getElementById("kpiVehicle");
+      const kpiCrew = document.getElementById("kpiCrew");
+      const elevatorNotice = document.getElementById("elevatorNotice");
+      const whatsappLinkBtn = document.getElementById("whatsappLinkBtn");
+      const embedCodeBox = document.getElementById("embedCodeBox");
+      const copyEmbedBtn = document.getElementById("copyEmbedBtn");
+      const copyStatus = document.getElementById("copyStatus");
+
+      function recommendVehicleByM3(totalM3) {
+        const m3 = Math.max(0, Number(totalM3) || 0);
+        if (m3 <= 0) return "Seçim bekleniyor";
+        if (m3 <= 10) return "Panelvan (10 m³)";
+        if (m3 <= 18) return "Kamyonet (18 m³)";
+        if (m3 <= 32) return "Orta Kamyon (30 m³)";
+        if (m3 <= 48) return "Büyük Kamyon (45 m³)";
+        return "Büyük Araç / Çift Araç (50+ m³)";
+      }
+
+      function parseFloorNumber(floorLabel) {
+        if (!floorLabel || floorLabel.startsWith("Giriş")) return 0;
+        const match = floorLabel.match(/\d+/);
+        return match ? Number(match[0]) : 0;
+      }
+
+      function populateSelects() {
+        ROOM_TYPES.forEach((r) => {
+          const opt = document.createElement("option");
+          opt.value = r.id;
+          opt.textContent = r.label + " (~" + r.m3 + " m³)";
+          if (r.id === state.roomType) opt.selected = true;
+          roomTypeEl.appendChild(opt);
+        });
+
+        [fromFloorEl, toFloorEl].forEach((sel, idx) => {
+          FLOOR_OPTIONS.forEach((f) => {
+            const opt = document.createElement("option");
+            opt.value = f;
+            opt.textContent = f;
+            if ((idx === 0 && f === state.fromFloor) || (idx === 1 && f === state.toFloor)) {
+              opt.selected = true;
+            }
+            sel.appendChild(opt);
+          });
+        });
+      }
+
+      function renderFurniture() {
+        furnitureGrid.innerHTML = "";
+        FURNITURE_CATALOG.forEach((item) => {
+          const qty = state.counts[item.id] || 0;
+          const card = document.createElement("div");
+          card.className = "furniture-item";
+
+          const meta = document.createElement("div");
+          meta.className = "furniture-meta";
+          meta.innerHTML =
+            '<div class="furniture-name">' + item.name + "</div>" +
+            '<div class="furniture-sub">' + item.category + " · " + item.m3 + " m³ (~" + item.kg + " kg)</div>";
+
+          const controls = document.createElement("div");
+          controls.className = "qty-controls";
+
+          const minusBtn = document.createElement("button");
+          minusBtn.type = "button";
+          minusBtn.className = "qty-btn";
+          minusBtn.textContent = "−";
+          minusBtn.addEventListener("click", () => {
+            state.counts[item.id] = Math.max(0, (state.counts[item.id] || 0) - 1);
+            renderFurniture();
+            updateResults();
+          });
+
+          const valSpan = document.createElement("span");
+          valSpan.className = "qty-val";
+          valSpan.textContent = String(qty);
+
+          const plusBtn = document.createElement("button");
+          plusBtn.type = "button";
+          plusBtn.className = "qty-btn";
+          plusBtn.textContent = "+";
+          plusBtn.addEventListener("click", () => {
+            state.counts[item.id] = (state.counts[item.id] || 0) + 1;
+            renderFurniture();
+            updateResults();
+          });
+
+          controls.appendChild(minusBtn);
+          controls.appendChild(valSpan);
+          controls.appendChild(plusBtn);
+
+          card.appendChild(meta);
+          card.appendChild(controls);
+          furnitureGrid.appendChild(card);
+        });
+      }
+
+      function calculateStats() {
+        let totalM3 = 0;
+        let totalKg = 0;
+        let totalItems = 0;
+
+        if (state.mode === "inventory") {
+          FURNITURE_CATALOG.forEach((item) => {
+            const qty = state.counts[item.id] || 0;
+            if (qty > 0) {
+              totalM3 += qty * item.m3;
+              totalKg += qty * item.kg;
+              totalItems += qty;
+            }
+          });
+          totalM3 = Number(totalM3.toFixed(1));
+          totalKg = Math.round(totalKg);
+        } else {
+          const room = ROOM_TYPES.find((r) => r.id === state.roomType) || ROOM_TYPES[3];
+          const explicit = Number(state.customM3);
+          totalM3 = explicit > 0 ? Number(explicit.toFixed(1)) : room.m3;
+          totalKg = Math.round(totalM3 * AVG_KG_PER_M3);
+        }
+
+        const vehicle = recommendVehicleByM3(totalM3);
+        let crew = "3–4 kişi";
+        let duration = "4–6 saat";
+        if (totalM3 <= 0) {
+          crew = "—";
+          duration = "Eşya seçin";
+        } else if (totalM3 <= 12) {
+          crew = "2–3 kişi";
+          duration = "2–3 saat";
+        } else if (totalM3 <= 26) {
+          crew = "3–4 kişi";
+          duration = "3–5 saat";
+        } else if (totalM3 <= 40) {
+          crew = "4–5 kişi";
+          duration = "5–7 saat";
+        } else {
+          crew = "5–6 kişi";
+          duration = "6–9 saat";
+        }
+
+        if (state.moveType === "sehirlerarasi" && totalM3 > 0) {
+          duration = "1–2 gün";
+        } else if (state.moveType === "uluslararasi" && totalM3 > 0) {
+          duration = "Gümrük & rota planlı";
+        }
+
+        const maxFloor = Math.max(
+          parseFloorNumber(state.fromFloor),
+          parseFloorNumber(state.toFloor)
+        );
+        const elevatorRecommended = maxFloor >= 4;
+
+        return { totalM3, totalKg, totalItems, vehicle, crew, duration, elevatorRecommended };
+      }
+
+      function updateResults() {
+        const res = calculateStats();
+        kpiM3.textContent = res.totalM3.toFixed(1) + " m³";
+        kpiWeight.textContent = "~" + res.totalKg.toLocaleString("tr-TR") + " kg";
+        kpiVehicle.textContent = res.vehicle;
+        kpiCrew.textContent = res.crew + " · " + res.duration;
+
+        if (res.elevatorRecommended) {
+          elevatorNotice.className = "elevator-alert";
+          elevatorNotice.textContent =
+            "4. kat ve üzeri kat seçildiği için eşya güvenliği ve hız açısından dış cephe asansörlü taşıma önerilir.";
+        } else {
+          elevatorNotice.className = "elevator-ok";
+          elevatorNotice.textContent =
+            "Kat yüksekliği standart taşıma için uygundur; bina içi asansör yoksa dış cephe asansörü opsiyoneldir.";
+        }
+
+        const moveLabel = moveTypeEl.options[moveTypeEl.selectedIndex].text;
+        const summary = [
+          "Merhaba EuropaTrans, m³ Hacim Hesaplayıcı üzerinden bilgi ve teklif almak istiyorum:",
+          "• Taşıma Türü: " + moveLabel,
+          "• Tahmini Hacim: " + res.totalM3.toFixed(1) + " m³ (~" + res.totalKg.toLocaleString("tr-TR") + " kg)",
+          "• Önerilen Araç: " + res.vehicle,
+          "• Kat Bilgisi: " + state.fromFloor + " -> " + state.toFloor,
+          "• Dış Cephe Asansörü: " + (res.elevatorRecommended ? "Öneriliyor" : "Opsiyonel")
+        ].join("\n");
+
+        whatsappLinkBtn.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(summary);
+      }
+
+      function populateEmbedSnippet() {
+        const baseUrl = window.location.href.split("?")[0];
+        const embedUrl = baseUrl.startsWith("http")
+          ? baseUrl + "?embed=1"
+          : "https://salihbyk.github.io/europatrans-tasinma-hacim-hesaplayici/?embed=1";
+
+        embedCodeBox.value =
+          '<iframe src="' + embedUrl + '" width="100%" height="620" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy" title="m3 Eşya Hacmi Hesaplayıcı"></iframe>\n' +
+          '<p style="font-size:12px;color:#475569;margin-top:6px;">Hesaplayıcı: <a href="https://www.europatrans.com.tr/" target="_blank" rel="noopener">EuropaTrans Nakliyat</a></p>';
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          modeButtons.forEach((b) => {
+            const active = b.dataset.mode === state.mode;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          roomPanel.style.display = state.mode === "room" ? "block" : "none";
+          inventoryPanel.style.display = state.mode === "inventory" ? "block" : "none";
+          updateResults();
+        });
+      });
+
+      moveTypeEl.addEventListener("change", () => {
+        state.moveType = moveTypeEl.value;
+        updateResults();
+      });
+      roomTypeEl.addEventListener("change", () => {
+        state.roomType = roomTypeEl.value;
+        updateResults();
+      });
+      fromFloorEl.addEventListener("change", () => {
+        state.fromFloor = fromFloorEl.value;
+        updateResults();
+      });
+      toFloorEl.addEventListener("change", () => {
+        state.toFloor = toFloorEl.value;
+        updateResults();
+      });
+      customM3El.addEventListener("input", () => {
+        state.customM3 = Number(customM3El.value) || 0;
+        updateResults();
+      });
+      resetInventoryBtn.addEventListener("click", () => {
+        state.counts = {};
+        renderFurniture();
+        updateResults();
+      });
+
+      copyEmbedBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(embedCodeBox.value);
+          copyStatus.hidden = false;
+          setTimeout(() => {
+            copyStatus.hidden = true;
+          }, 2500);
+        } catch (err) {
+          embedCodeBox.select();
+          document.execCommand("copy");
+          copyStatus.hidden = false;
+          setTimeout(() => {
+            copyStatus.hidden = true;
+          }, 2500);
+        }
+      });
+
+      populateSelects();
+      renderFurniture();
+      populateEmbedSnippet();
+      updateResults();
+    })();
+  </script>
+</body>
+</html>

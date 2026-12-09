@@ -1,0 +1,28 @@
+kayit_tipi,kategori,ad_tr,ad_en,hacim_m3,tahmini_agirlik_kg,onerilen_arac,notlar
+oda_tipi,Konut,1+0 / Parça Eşya,Studio / Partial Load,8.0,880,Panelvan (10 m3),Ortalama stüdyo veya parça eşya taşımacılığı
+oda_tipi,Konut,1+1 Daire,1+1 Apartment,15.0,1650,Kamyonet (18 m3),Ortalama 1+1 daire eşya yoğunluğu (2-3 kişilik ekip)
+oda_tipi,Konut,2+1 Daire,2+1 Apartment,24.0,2640,Orta Kamyon (30 m3),Ortalama 2+1 daire eşya yoğunluğu (3-4 kişilik ekip)
+oda_tipi,Konut,3+1 Daire,3+1 Apartment,34.0,3740,Büyük Kamyon (45 m3),Türkiye şehir içi ve şehirlerarası en yaygın konut tipi (4-5 kişilik ekip)
+oda_tipi,Konut,4+1 Daire,4+1 Apartment,46.0,5060,Büyük Kamyon (45 m3),Geniş aile konutu; 4. kat ve üzeri dış cephe asansörü önerilir
+oda_tipi,Konut,5+1 / Villa,5+1 / Villa,60.0,6600,Büyük Araç / Çift Araç (50+ m3),Yüksek hacimli konut veya villa taşımacılığı (5-6 kişilik ekip)
+esya,Salon,Koltuk Takımı (3+3+1),Living Room Sofa Set (3+3+1),4.5,220,Orta Kamyon (30 m3),Standart paketlenmiş üçlü-üçlü-tekli koltuk grubu
+esya,Salon,Yemek Masası & Sandalyeler,Dining Table and Chairs,1.8,110,Kamyonet (18 m3),Demonte masa tablası ve koruyucu sargılı 6 sandalye
+esya,Salon,TV ve TV Ünitesi,TV and TV Console Unit,1.0,55,Panelvan (10 m3),Köpük korumalı LED TV ve modüler konsol
+esya,Salon,Orta Sehpa ve Yan Sehpalar,Coffee Table and Side Tables,0.4,28,Panelvan (10 m3),Cam veya ahşap yüzey balonlu naylon ambalajlı
+esya,Yatak Odası,Çift Kişilik Yatak & Baza,Double Bed and Storage Base,2.2,130,Kamyonet (18 m3),Baza iki parça + yatak koruyucu kılıf
+esya,Yatak Odası,Tek Kişilik Yatak & Baza,Single Bed and Base,1.1,65,Panelvan (10 m3),Çocuk veya misafir odası standart yatak seti
+esya,Yatak Odası,Gardırop / Büyük Dolap,Large Wardrobe / Closet,2.5,165,Orta Kamyon (30 m3),Demonte kapaklı veya sürgülü gardırop panelleri
+esya,Yatak Odası,Şifonyer ve Komodin Seti,Dresser and Nightstand Set,0.7,48,Panelvan (10 m3),Çekmeceleri sabitlenmiş yatak odası tamamlayıcı mobilya
+esya,Beyaz Eşya,Buzdolabı,Refrigerator,1.2,85,Panelvan (10 m3),Dik taşınması gereken standart no-frost buzdolabı
+esya,Beyaz Eşya,Çamaşır / Bulaşık Makinesi,Washing Machine / Dishwasher,0.6,68,Panelvan (10 m3),Taşıma emniyet cıvatalı standart beyaz eşya
+esya,Beyaz Eşya,Fırın / Ankastre Set,Oven / Built-in Appliance Set,0.5,42,Panelvan (10 m3),Köpüklü kutulu ocak ve fırın seti
+esya,Beyaz Eşya,Derin Dondurucu,Deep Freezer,0.8,52,Panelvan (10 m3),Sandık veya dikey tip ev tipi derin dondurucu
+esya,Oda / Ofis,Çalışma Masası & Koltuk,Office Desk and Ergonomic Chair,0.9,50,Panelvan (10 m3),Ev ofis veya kurumsal büro çalışma istasyonu
+esya,Oda / Ofis,Toplantı Masası (6-8 Kişilik),Conference Table (6-8 Persons),2.4,140,Kamyonet (18 m3),Demonte kurumsal ofis toplantı masası
+esya,Mobilya,Kitaplık / Konsol,Bookcase / Sideboard,0.8,60,Panelvan (10 m3),Rafları çıkarılmış kitaplık veya yemek odası konsolu
+esya,Mobilya,Portmanto / Vestiyer,Hallway Coat Rack / Cabinet,1.0,65,Panelvan (10 m3),Antre ayakkabılık ve askılı dolap modülü
+esya,Tekstil,Halı / Kilim (Adet),Carpet / Rug (Per Piece),0.3,18,Panelvan (10 m3),Rulo yapılmış ve streçlenmiş standart oda halısı
+esya,Koli,Standart Taşınma Kolisi,Standard Moving Box,0.15,16,Panelvan (10 m3),Çift oluklu kraft koli (yaklaşık 60x40x40 cm)
+esya,Koli,Askılı Elbise Kolisi,Wardrobe Hanging Box,0.35,20,Panelvan (10 m3),Takım elbise ve hassas kıyafetler için askı barlı koli
+esya,Diğer,Küçük Ev Aleti / Hurç,Small Appliance / Textile Bundle,0.2,14,Panelvan (10 m3),Mikrodalga veya tekstil hurcu
+esya,Diğer,Balkon / Bahçe Mobilya Seti,Balcony / Patio Furniture Set,1.3,45,Panelvan (10 m3),Katlanabilir masa ve 4 sandalye takımı
